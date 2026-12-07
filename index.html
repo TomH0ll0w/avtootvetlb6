@@ -11,15 +11,15 @@
 <body>
     <main class="screen">
         <div class="tape" aria-hidden="true"></div>
-        <p class="label">Входящее сообщение</p>
-        <h1>Вас приветствует<br>автоответчик</h1>
-        <p class="lead">Абонент временно недоступен. Оставьте сообщение после звукового сигнала — мы обязательно перезвоним.</p>
+        <p class="label">ИЗМЕНЕНО С ПОМОЩЬЮ CI/CD!</p>
+        <h1>Вас приветствует<br>голосовой помощник</h1>
+        <p class="lead">Абонент уехал в отпуск и просил не беспокоить. Оставьте сообщение после звукового сигнала — мы, возможно, перезвоним.</p>
         <div class="beep" aria-hidden="true">● ─── ● ─── ●</div>
         <p class="status" id="status">Идёт запись…</p>
         <button class="btn" id="recordBtn" type="button">⏺ Оставить сообщение</button>
         <div class="msg" id="msg" role="status" aria-live="polite" hidden>Спасибо! Ваше сообщение записано.</div>
     </main>
-    <footer class="foot">© Автоответчик · CI/CD demo</footer>
+    <footer class="foot">© Автоответчик · CI/CD ВЕРСИЯ 2</footer>
     <script>
         (function () {
             'use strict';
@@ -30,7 +30,7 @@
                 btn.addEventListener('click', function () {
                     msg.hidden = false;
                     btn.disabled = true;
-                    btn.textContent = '✔ Сообщение оставлено';
+                    btn.textContent = '✔ Сообщение утеряно по пути';
                     status.textContent = 'Запись завершена';
                 });
             }
