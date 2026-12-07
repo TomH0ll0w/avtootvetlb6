@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Автоответчик — страница-заглушка с приветствием.">
+    <meta name="description" content="Автоответчик — Vercel.">
     <title>Вас приветствует автоответчик</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9E%3C/text%3E%3C/svg%3E">
@@ -11,13 +11,13 @@
 <body>
     <main class="screen">
         <div class="tape" aria-hidden="true"></div>
-        <p class="label">ИЗМЕНЕНО С ПОМОЩЬЮ CI/CD!</p>
-        <h1>Вас приветствует<br>голосовой помощник</h1>
-        <p class="lead">Абонент уехал в отпуск и просил не беспокоить. Оставьте сообщение после звукового сигнала — мы, возможно, перезвоним.</p>
+        <p class="label">ПРИВЕТ VERCEL!</p>
+        <h1>Вас приветствует<br>виртуальная поддержка</h1>
+        <p class="lead">Абонент все еще в отпуске. НЕ оставляйте сообщение после звукового сигнала — мы НЕ перезвоним.</p>
         <div class="beep" aria-hidden="true">● ─── ● ─── ●</div>
-        <p class="status" id="status">Идёт запись…</p>
+        <p class="status" id="status">Запись игнорируется…</p>
         <button class="btn" id="recordBtn" type="button">⏺ Оставить сообщение</button>
-        <div class="msg" id="msg" role="status" aria-live="polite" hidden>Спасибо! Ваше сообщение записано.</div>
+        <div class="msg" id="msg" role="status" aria-live="polite" hidden>Ваше сообщение не записано. Уходите.</div>
     </main>
     <footer class="foot">© Автоответчик · CI/CD ВЕРСИЯ 2</footer>
     <script>
@@ -30,8 +30,8 @@
                 btn.addEventListener('click', function () {
                     msg.hidden = false;
                     btn.disabled = true;
-                    btn.textContent = '✔ Сообщение утеряно по пути';
-                    status.textContent = 'Запись завершена';
+                    btn.textContent = '✔ Ваше сообщение не записано. Уходите.';
+                    status.textContent = 'Запись удалена';
                 });
             }
         })();
