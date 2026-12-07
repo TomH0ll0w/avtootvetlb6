@@ -1,0 +1,168 @@
+/* ============ БАЗА ============ */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body, h1, p, footer { margin: 0; padding: 0; }
+
+:root {
+    --bg: #1b1b1f;
+    --panel: #26262c;
+    --ink: #f2eee6;
+    --muted: #a9a49a;
+    --accent: #e0a82e;
+    --red: #d44a3a;
+    --border: 2px solid #3a3a42;
+    --radius: 14px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-image:
+        radial-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 5px 5px, 9px 9px;
+    background-position: 0 0, 2px 2px;
+}
+
+/* ============ КАРТОЧКА ============ */
+.screen {
+    position: relative;
+    width: min(560px, 100%);
+    background: var(--panel);
+    border: var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+    overflow: hidden;
+}
+
+/* декоративная «лента» сверху */
+.tape {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 10px;
+    background: repeating-linear-gradient(45deg, var(--accent) 0 12px, transparent 12px 24px);
+}
+
+.label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .25em;
+    color: var(--accent);
+    margin-bottom: .8rem;
+}
+
+h1 {
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: .98rem;
+    max-width: 44ch;
+    margin: 0 auto 1.4rem;
+}
+
+/* «звуковой сигнал» */
+.beep {
+    font-size: 1.1rem;
+    letter-spacing: .35em;
+    color: var(--accent);
+    margin-bottom: .4rem;
+    animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; }
+}
+
+.status {
+    font-size: .82rem;
+    color: var(--muted);
+    margin-bottom: 1.4rem;
+}
+
+/* ============ КНОПКА ============ */
+.btn {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--red);
+    color: #fff;
+    padding: .85rem 1.6rem;
+    min-height: 52px;
+    transition: transform .12s ease, background .2s, box-shadow .12s ease;
+    box-shadow: 4px 4px 0 #0d0d10;
+}
+
+.btn:hover { background: #e05a49; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #0d0d10; }
+
+.btn:focus-visible,
+.btn:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    background: #4a4a52;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+    color: var(--muted);
+}
+
+/* ============ СООБЩЕНИЕ ============ */
+.msg {
+    margin-top: 1.2rem;
+    padding: .9rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    background: rgba(224, 168, 46, .1);
+    color: var(--accent);
+    font-weight: 600;
+    animation: pop .3s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ============ ПОДВАЛ ============ */
+.foot {
+    margin-top: 2rem;
+    font-size: .8rem;
+    color: var(--muted);
+    letter-spacing: .05em;
+}
+
+/* ============ АДАПТИВ ============ */
+@media (max-width: 480px) {
+    .screen { padding: 2rem 1.2rem 1.6rem; }
+    .beep { letter-spacing: .25em; }
+}
+
+/* ============ ДОСТУПНОСТЬ ============ */
+@media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+}
